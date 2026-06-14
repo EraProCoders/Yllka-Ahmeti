@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parfume Premium</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fa;
+  margin: 0;
+  color: #333;
+}
+
+header {
+  background: linear-gradient(135deg, #111 0%, #333 100%);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 3px solid #d4af37; 
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 5px 0 0 0;
+  font-style: italic;
+  color: #ccc;
+}
+
+#topnav {
+  background: #111;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#topnav a {
+  color: #e0e0e0;
+  padding: 16px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 500;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+#topnav a:hover, #topnav a.active {
+  background: #d4af37;
+  color: black;
+}
+
+.permbajtja {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 20px;
+}
+
+.leftcolumn {
+  width: 70%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.rightcolumn {
+  width: 30%;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card h2, .card h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  color: #111;
+}
+
+.parfum-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover; 
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.cmimi {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #d4af37;
+  margin: 10px 0;
+}
+
+.btn-blej {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+}
+
+.btn-blej:hover {
+  background: #d4af37;
+  color: #111;
+}
+
+.widget {
+  position: sticky;
+  top: 70px;
+}
+
+/* Klasë ndihmëse për fshehjen e parfumeve */
+.hidden {
+  display: none !important;
+}
+
+@media screen and (max-width: 800px) {
+  .permbajtja {
+    flex-direction: column;
+  }
+  .leftcolumn, .rightcolumn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PARFUME PREMIUM</h1>
+  <p>Zgjedh aromën që të përfaqëson</p>
+</header>
+
+<nav id="topnav">
+  <a onclick="filtroParfumet('gjithe', this)" class="active">Të gjitha</a>
+  <a onclick="filtroParfumet('femra', this)">Femra</a>
+  <a onclick="filtroParfumet('meshkuj', this)">Meshkuj</a>
+  <a onclick="filtroParfumet('unisex', this)">Unisex</a>
+  <a href="#" style="float:right">Kontakt</a>
+</nav>
+
+<div class="permbajtja">
+
+  <div class="leftcolumn">
+
+    <div class="card meshkuj">
+      <div>
+        <h2>Dior Sauvage</h2>
+        <img src="https://images.unsplash.com/photo-1615396899839-c99c121888b0?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Dior Sauvage">
+        <p>Notat: Bergamot, Piper, Ambroxan</p>
+      </div>
+      <div>
+        <div class="cmimi">120€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card femra">
+      <div>
+        <h2>Chanel No.5</h2>
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Chanel No.5">
+        <p>Aromë klasike dhe elegante</p>
+      </div>
+      <div>
+        <div class="cmimi">150€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card femra">
+      <div>
+        <h2>YSL Libre</h2>
+        <img src="https://images.unsplash.com/photo-1543422009-67104d13813e?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="YSL Libre">
+        <p>Notat: Lavandë, Vanilje, Portokall</p>
+      </div>
+      <div>
+        <div class="cmimi">130€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card unisex">
+      <div>
+        <h2>Baccarat Rouge 540</h2>
+        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Baccarat Rouge">
+        <p>Aromë luksoze & unisex</p>
+      </div>
+      <div>
+        <div class="cmimi">280€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card femra">
+      <div>
+        <h2>Armani Si</h2>
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Armani Si">
+        <p>Notat: Rrush i zi, Vanilje</p>
+      </div>
+      <div>
+        <div class="cmimi">115€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card meshkuj">
+      <div>
+        <h2>Versace Eros</h2>
+        <img src="https://images.unsplash.com/photo-1557170353-ee8585adc6f5?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Versace Eros">
+        <p>Aromë e fortë mashkullore</p>
+      </div>
+      <div>
+        <div class="cmimi">110€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card unisex">
+      <div>
+        <h2>Tom Ford Black Orchid</h2>
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Tom Ford">
+        <p>Aromë e errët & elegante</p>
+      </div>
+      <div>
+        <div class="cmimi">190€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+    <div class="card femra">
+      <div>
+        <h2>JPG Scandal</h2>
+        <img src="https://images.unsplash.com/photo-1588405748373-122b2321bc31?w=500&auto=format&fit=crop&q=60" class="parfum-img" alt="Scandal">
+        <p>E ëmbël & provokuese</p>
+      </div>
+      <div>
+        <div class="cmimi">120€</div>
+        <button class="btn-blej">Blej Tani</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rightcolumn">
+    <div class="card widget">
+      <h3>Rreth nesh</h3>
+      <p>Shesim parfume origjinale dhe cilësore nga brendet më të njohura botërore.</p>
+      <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+      <h3>Filtri Aktiv</h3>
+      <p id="statusi-filtri">Duke shfaqur: Të gjitha</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function filtroParfumet(kategoria, elementiKlikuar) {
+  // 1. Ndrysho dizajnin e butonit të klikuar (shto ngjyrën ari)
+  let butonat = document.querySelectorAll('#topnav a');
+  butonat.forEach(btn => btn.classList.remove('active'));
+  elementiKlikuar.classList.add('active');
+
+  // 2. Filtro kartat e parfumeve
+  let kartat = document.querySelectorAll('.leftcolumn .card');
+  
+  kartat.forEach(karta => {
+    if (kategoria === 'gjithe') {
+      karta.classList.remove('hidden'); // Shfaqe
+    } else {
+      if (karta.classList.contains(kategoria)) {
+        karta.classList.remove('hidden'); // Shfaqe nëse përputhet kategoria
+      } else {
+        karta.classList.add('hidden'); // Fshihe nëse nuk përputhet
+      }
+    }
+  });
+
+  // 3. Përditëso tekstin te kolona anësore
+  document.getElementById('statusi-filtri').innerText = "Duke shfaqur: " + kategoria.toUpperCase();
+}
+</script>
+
+</body>
+</html>
